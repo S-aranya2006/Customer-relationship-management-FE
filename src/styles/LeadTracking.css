@@ -1,0 +1,178 @@
+/* ================================
+   LEAD TRACKING PAGE
+================================ */
+
+.tracking-page {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 60px 40px;
+  background: var(--card-bg);
+  border-radius: 30px;
+  box-shadow: var(--shadow-medium);
+  color: var(--text-dark);
+  border: 1px solid var(--border-soft);
+  animation: slideUp 0.4s ease-out;
+}
+
+/* ================================
+   HEADER
+================================ */
+.tracking-page h3 {
+  margin: 32px 0 48px;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  position: relative;
+  display: inline-block;
+}
+
+.tracking-page h3::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--primary-light);
+  border-radius: 2px;
+}
+
+/* ================================
+   BACK BUTTON
+================================ */
+
+/* ================================
+   TABLE
+================================ */
+.tracking-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+/* Header */
+.tracking-table thead {
+  background: transparent;
+}
+
+.tracking-table th {
+  padding: 16px 24px;
+  font-size: 0.85rem;
+  text-align: left;
+  color: var(--primary-mid);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+/* Body */
+.tracking-table tbody tr {
+  background: var(--card-bg);
+  transition: all var(--transition-normal);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.tracking-table td {
+  padding: 24px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tracking-table td:first-child {
+  border-left: 1px solid var(--border-soft);
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.tracking-table td:last-child {
+  border-right: 1px solid var(--border-soft);
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.tracking-table tbody tr:hover {
+  transform: scale(1.01);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--primary-light);
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--input-bg);
+  color: var(--primary-dark);
+  text-transform: uppercase;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .tracking-page {
+    margin: 20px;
+    padding: 32px 20px;
+    border-radius: 24px;
+  }
+
+  .tracking-page h3 {
+    font-size: 1.75rem;
+    margin-bottom: 32px;
+  }
+
+  .tracking-table thead {
+    display: none;
+  }
+
+  .tracking-table tbody tr {
+    display: block;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--border-soft);
+    padding: 16px;
+  }
+
+  .tracking-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 0.95rem;
+  }
+
+  .tracking-table td:last-child {
+    border-bottom: none;
+  }
+
+  .tracking-table td::before {
+    content: attr(data-label);
+    font-weight: 800;
+    color: var(--primary-mid);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding-right: 15px;
+    flex-shrink: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
